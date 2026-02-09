@@ -3,7 +3,11 @@ const fs = require('fs');
 const path = require('path');
 
 async function runSchema() {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const connStr = process.env.DATABASE_URL.replace(/[?&]sslmode=[^&]*/g, '');
+  const pool = new Pool({ 
+    connectionString: connStr,
+    ssl: { rejectUnauthorized: false }
+  });
   const schema = fs.readFileSync(path.join(__dirname, 'src', 'utils', 'schema.sql'), 'utf8');
   
   try {
