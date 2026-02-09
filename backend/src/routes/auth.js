@@ -158,12 +158,25 @@ router.put('/preferences', authMiddleware, async (req, res) => {
 
 /**
  * POST /api/auth/logout
- * Logout (client-side token removal, but we can revoke if needed)
+ * Logout (client-side token removal)
  */
 router.post('/logout', authMiddleware, async (req, res) => {
-  // For enhanced security, you could invalidate tokens server-side
-  // using a blacklist or by updating the user's token version
   res.json({ message: 'Logged out successfully' });
+});
+
+/**
+ * DELETE /api/auth/account
+ * Permanently delete user account and all associated data
+ */
+router.delete('/account', authMiddleware, async (req, res) => {
+  try {
+    // CASCADE will handle subscriptions, email_scans, reminders, user_preferences, alerts
+    await db.query('DELETE FROM users WHERE id = $1', [req.user.id]);
+    res.json({ message: 'Account deleted successfully' });
+  } catch (error) {
+    console.error('Delete account error:', error);
+    res.status(500).json({ error: 'Failed to delete account' });
+  }
 });
 
 module.exports = router;

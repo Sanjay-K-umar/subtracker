@@ -55,8 +55,12 @@ export default function Settings() {
     if (!confirm('All your subscription data will be permanently deleted. Are you absolutely sure?')) {
       return;
     }
-    // In a real app, you'd call a delete account endpoint
-    alert('Account deletion would be processed here. Contact support for now.');
+    try {
+      await auth.deleteAccount();
+      logout();
+    } catch (error) {
+      alert('Failed to delete account. Please try again.');
+    }
   };
 
   if (isLoading || !isAuthenticated) {

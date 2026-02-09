@@ -39,6 +39,7 @@ export const auth = {
   getMe: () => api.get('/auth/me'),
   updatePreferences: (data: any) => api.put('/auth/preferences', data),
   logout: () => api.post('/auth/logout'),
+  deleteAccount: () => api.delete('/auth/account'),
 };
 
 // Subscriptions

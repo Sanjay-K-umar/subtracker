@@ -151,7 +151,7 @@ async function sendMonthlySummaries() {
       SELECT u.id, u.name, u.email
       FROM users u
       JOIN user_preferences up ON u.id = up.user_id
-      WHERE up.email_summary = true
+      WHERE up.weekly_summary = true
     `);
 
     if (usersResult.rows.length === 0) {
