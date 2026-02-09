@@ -81,4 +81,13 @@ export const alerts = {
   dismissAll: () => api.post('/alerts/dismiss-all'),
 };
 
+// Planner
+export const planner = {
+  generate: (type: string, preferences: any) => api.post('/planner/generate', { type, preferences }),
+  getPlans: (params?: any) => api.get('/planner/plans', { params }),
+  getPlan: (id: string) => api.get(`/planner/plans/${id}`),
+  toggleFavorite: (id: string) => api.put(`/planner/plans/${id}/favorite`),
+  deletePlan: (id: string) => api.delete(`/planner/plans/${id}`),
+};
+
 export default api;

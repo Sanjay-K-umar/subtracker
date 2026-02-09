@@ -31,7 +31,8 @@ import {
   BarChart3,
   Mail,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Sparkles
 } from 'lucide-react';
 import { format, formatDistanceToNow } from 'date-fns';
 
@@ -416,6 +417,13 @@ export default function Dashboard() {
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <span className="text-2xl font-bold gradient-text">💳 SubTracker</span>
           <div className="flex items-center gap-3">
+            <button
+              onClick={() => router.push('/planner')}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              title="AI Planner"
+            >
+              <Sparkles className="w-5 h-5 text-gray-600" />
+            </button>
             <button
               onClick={() => router.push('/history')}
               className="p-2 hover:bg-gray-100 rounded-lg transition-colors relative"

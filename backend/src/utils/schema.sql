@@ -122,3 +122,27 @@ CREATE TRIGGER update_subscriptions_updated_at BEFORE UPDATE ON subscriptions
 
 CREATE TRIGGER update_preferences_updated_at BEFORE UPDATE ON user_preferences
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- ================================================
+-- PLANNER TABLES
+-- ================================================
+
+-- Plans table — stores all generated plans (dinner, trip, hotel, occasion, etc.)
+CREATE TABLE IF NOT EXISTS plans (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    type VARCHAR(50) NOT NULL, -- 'dinner', 'trip', 'hotel', 'lunch', 'occasion', 'custom'
+    title VARCHAR(500),
+    input JSONB NOT NULL, -- the user's form input / preferences
+    result JSONB, -- the AI-generated recommendations
+    is_favorite BOOLEAN DEFAULT FALSE,
+    status VARCHAR(50) DEFAULT 'active', -- 'active', 'archived'
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_plans_user_id ON plans(user_id);
+CREATE INDEX IF NOT EXISTS idx_plans_type ON plans(type);
+
+CREATE TRIGGER update_plans_updated_at BEFORE UPDATE ON plans
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();

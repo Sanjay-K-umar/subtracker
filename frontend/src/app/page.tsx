@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { useInstallPrompt } from '@/hooks/useInstallPrompt';
-import { Mail, Shield, Bell, TrendingDown, CheckCircle, ArrowRight, Lock, Eye, EyeOff, XCircle, Smartphone, Globe, Download } from 'lucide-react';
+import { Mail, Shield, Bell, TrendingDown, CheckCircle, ArrowRight, Lock, Eye, EyeOff, XCircle, Smartphone, Globe, Download, UtensilsCrossed, Plane, Hotel, PartyPopper, Sparkles, Brain } from 'lucide-react';
 
 export default function Home() {
   const { isAuthenticated, isLoading, login } = useAuth();
@@ -48,11 +48,18 @@ export default function Home() {
     },
   ];
 
+  const plannerFeatures = [
+    { icon: UtensilsCrossed, title: 'Dinner & Lunch', description: 'Get restaurant recommendations based on cuisine, budget & vibe', color: 'from-orange-500 to-red-500' },
+    { icon: Plane, title: 'Trip Planning', description: 'Full itineraries with hotels, restaurants, activities & budget', color: 'from-blue-500 to-cyan-500' },
+    { icon: Hotel, title: 'Hotel Finder', description: 'AI-curated accommodation picks for any budget and style', color: 'from-purple-500 to-indigo-500' },
+    { icon: PartyPopper, title: 'Occasion Planner', description: 'Plan perfect parties, dates, birthdays & celebrations', color: 'from-pink-500 to-rose-500' },
+  ];
+
   const steps = [
-    { step: 1, title: 'Connect Gmail', description: 'One-click secure connection' },
-    { step: 2, title: 'AI Scans Emails', description: 'We find subscription receipts' },
-    { step: 3, title: 'See Dashboard', description: 'View all subscriptions & costs' },
-    { step: 4, title: 'Get Reminders', description: 'Never forget a renewal' },
+    { step: 1, title: 'Sign In Free', description: 'One-click Google sign-in' },
+    { step: 2, title: 'Track Subscriptions', description: 'AI scans your email receipts' },
+    { step: 3, title: 'Plan Anything', description: 'Dinner, trips, hotels & more' },
+    { step: 4, title: 'Get Smarter', description: 'Reminders, alerts & recommendations' },
   ];
 
   return (
@@ -76,13 +83,13 @@ export default function Home() {
             100% Free — No Limits — No Credit Card
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-            See All Your Subscriptions
+            Track Subscriptions.
             <br />
-            <span className="text-primary-200">In 60 Seconds</span>
+            <span className="text-primary-200">Plan Your Life.</span>
           </h1>
           <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-            Automatically track every subscription, get renewal reminders, 
-            and stop paying for things you forgot about.
+            AI-powered subscription tracking, dinner planning, trip itineraries, 
+            hotel picks, and occasion planning — all in one free tool.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <button
@@ -104,7 +111,7 @@ export default function Home() {
             )}
           </div>
           <p className="text-primary-200 mt-4 text-sm">
-            Free forever • Read-only email access • Disconnect anytime
+            Free forever • AI-powered • Read-only email access • Disconnect anytime
           </p>
         </div>
       </header>
@@ -153,6 +160,49 @@ export default function Home() {
                 <p className="text-gray-600">{feature.description}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AI Planner Section */}
+      <section className="py-20 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-4">
+            <div className="inline-flex items-center gap-2 bg-purple-500 bg-opacity-20 text-purple-300 text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+              <Sparkles className="w-4 h-4" />
+              NEW — AI Life Planner
+            </div>
+          </div>
+          <h2 className="text-3xl font-bold text-center text-white mb-4">
+            Plan Anything with AI
+          </h2>
+          <p className="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+            Tell us your preferences and let AI craft personalized recommendations — from tonight&apos;s dinner to your next vacation.
+          </p>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {plannerFeatures.map((feature, index) => (
+              <div key={index} className="relative group cursor-pointer">
+                <div className="bg-gray-800 border border-gray-700 rounded-2xl p-6 hover:border-gray-500 transition-all duration-300 h-full">
+                  <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${feature.color} text-white mb-4`}>
+                    <feature.icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
+                  <p className="text-gray-400 text-sm">{feature.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <button
+              onClick={login}
+              className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-8 py-3.5 rounded-full font-bold text-lg hover:from-purple-700 hover:to-indigo-700 transition-all shadow-lg inline-flex items-center gap-2"
+            >
+              <Brain className="w-5 h-5" />
+              Try the AI Planner — Free
+              <ArrowRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </section>
@@ -252,7 +302,7 @@ export default function Home() {
             Ready to Take Control?
           </h2>
           <p className="text-primary-100 mb-8 text-lg">
-            100% free. No limits. Track every subscription.
+            100% free. Track subscriptions. Plan dinners, trips & more with AI.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <button
@@ -356,7 +406,7 @@ export default function Home() {
       <footer className="bg-gray-900 text-gray-400 py-12">
         <div className="container mx-auto px-6">
           <div className="flex flex-wrap justify-between items-center">
-            <div className="text-white font-bold text-xl">💳 SubTracker</div>
+            <div className="text-white font-bold text-xl">💳 SubTracker <span className="text-sm font-normal text-gray-400">by Nexera</span></div>
             <div className="flex gap-6 mt-4 md:mt-0">
               <a href="/privacy" className="hover:text-white">Privacy</a>
               <a href="/terms" className="hover:text-white">Terms</a>

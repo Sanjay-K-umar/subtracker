@@ -9,6 +9,7 @@ const subscriptionRoutes = require('./routes/subscriptions');
 const emailRoutes = require('./routes/emails');
 const reminderRoutes = require('./routes/reminders');
 const alertRoutes = require('./routes/alerts');
+const plannerRoutes = require('./routes/planner');
 
 const app = express();
 
@@ -40,6 +41,7 @@ app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/emails', emailRoutes);
 app.use('/api/reminders', reminderRoutes);
 app.use('/api/alerts', alertRoutes);
+app.use('/api/planner', plannerRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
