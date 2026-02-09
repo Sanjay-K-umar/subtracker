@@ -691,7 +691,13 @@ export default function Dashboard() {
                         {reminder.company || 'Reminder'}
                       </p>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        {reminder.message || reminder.type} — {format(new Date(reminder.remind_at), 'MMM d, yyyy')}
+                        {reminder.message || reminder.type} — {(() => {
+                           try {
+                             return format(new Date(reminder.remind_at), 'MMM d, yyyy');
+                           } catch (e) {
+                             return 'Invalid date';
+                           }
+                        })()}
                       </p>
                     </div>
                     <div className="flex items-center gap-1">
@@ -809,7 +815,13 @@ export default function Dashboard() {
                       </div>
                       <p className="text-sm text-gray-500 mt-0.5">
                         {sub.next_billing_date ? (
-                          <>Next charge {format(new Date(sub.next_billing_date), 'MMM d, yyyy')}</>
+                          <>Next charge {(() => {
+                            try {
+                              return format(new Date(sub.next_billing_date), 'MMM d, yyyy');
+                            } catch (e) {
+                              return 'Invalid date';
+                            }
+                          })()}</>
                         ) : (
                           <>{sub.cycle || 'recurring'}</>
                         )}
