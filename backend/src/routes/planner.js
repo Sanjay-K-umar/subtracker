@@ -128,8 +128,10 @@ router.post('/generate', authMiddleware, async (req, res) => {
       plan: saved.rows[0]
     });
   } catch (error) {
-    console.error('Planner generate error:', error);
-    res.status(500).json({ error: 'Failed to generate plan. Please try again.' });
+    console.error('Planner generate error:', error.message);
+    console.error('Planner generate stack:', error.stack);
+    console.error('Planner generate full:', JSON.stringify(error, Object.getOwnPropertyNames(error)));
+    res.status(500).json({ error: `Failed to generate plan: ${error.message}` });
   }
 });
 
